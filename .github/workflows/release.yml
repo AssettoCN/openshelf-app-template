@@ -29,7 +29,7 @@ jobs:
 
           tag = os.environ["GITHUB_REF_NAME"]
           paths = subprocess.check_output(["git", "ls-files", "-z"], text=True).split("\0")
-          excluded = {".github", "README.md", "NOTICE.md", ".gitignore"}
+          excluded = {".github", "README.md", "NOTICE.md", ".gitignore", "examples"}
           files = [Path(s) for s in paths if s and Path(s).parts[0] not in excluded]
           if any(p.is_symlink() or not p.is_file() for p in files):
               raise SystemExit("请只提交普通文件，移除符号链接和子模块")
